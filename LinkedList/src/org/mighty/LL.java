@@ -87,6 +87,37 @@ public class LL {
         return val;
     }
 
+    public int delete(int index){
+        if (index == 0){
+            return deleteFirst();
+        }
+        if (index == size ){
+            return deleteLast();
+        }
+
+        Node prev = get(index - 1);
+        int val = prev.next.value;
+        prev.next = prev.next.next;
+
+        size --;
+        return val;
+    }
+
+    public Node get(int index){
+
+        Node node = head;
+
+        for (int i = 1; i <= index; i++) {
+            node = node.next;
+        }
+        return node;
+    }
+
+
+
+
+
+
 
 
     public Node find(int value){
@@ -110,6 +141,11 @@ public class LL {
         }
         System.out.println("END");
     }
+
+
+
+
+
 
     // create a node first
     private class Node{
