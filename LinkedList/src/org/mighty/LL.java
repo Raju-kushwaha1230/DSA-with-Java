@@ -13,6 +13,7 @@ public class LL {
     public LL() {
         this.size = 0;
     }
+
     // Insert as First
     public  void insertFirst(int val){
         Node node = new Node(val);
@@ -86,14 +87,7 @@ public class LL {
         return val;
     }
 
-    public Node get(int index){
 
-        Node temp = head;
-
-
-        return temp;
-
-    }
 
     public Node find(int value){
         Node node = head;
