@@ -38,6 +38,7 @@ public class CLL {
                 node.next = n.next;
                 break;
             }
+            node = node.next;
         }while (node != head);
         return val;
     }
@@ -50,7 +51,7 @@ public class CLL {
                 node = node.next;
             }while (node != head );
         }
-        System.out.print("HEAD");
+        System.out.println("HEAD");
     }
 
     private class Node{
