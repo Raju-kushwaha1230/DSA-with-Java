@@ -24,6 +24,24 @@ public class CLL {
         tail = node;
     }
 
+    public int delete(int val){
+        Node node  = head;
+
+        if (node.value == val){
+            head = node.next;
+            tail.next = node;
+        }
+
+        do {
+            Node n = node.next;
+            if (n.value == val){
+                node.next = n.next;
+                break;
+            }
+        }while (node != head);
+        return val;
+    }
+
     public void display(){
         Node node = head;
         if (head != null){
