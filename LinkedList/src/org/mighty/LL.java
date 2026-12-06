@@ -1,5 +1,7 @@
 package org.mighty;
 
+import java.util.List;
+
 public class LL {
     // create a head and tail
     private Node head;
@@ -249,6 +251,25 @@ public class LL {
         return false;
     }
 
+    public int lengthCycle(ListNode head){
+        ListNode fast = head;
+        ListNode slow = head;
+
+        while(fast != null && fast.next != null){
+            fast = fast.next.next;
+            slow = slow.next;
+            if (fast.val == slow.val){
+                int length = 0;
+                ListNode temp = slow;
+                do {
+                    temp = temp.next;
+                    length++;
+                }while (temp != slow);
+                return length;
+            }
+        }
+        return 0;
+    }
 
 
 }
