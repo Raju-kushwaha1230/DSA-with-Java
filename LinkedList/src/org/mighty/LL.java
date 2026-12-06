@@ -58,6 +58,23 @@ public class LL {
 
     }
 
+    //insert using Recusion
+    public void insertRec(int val,int index){
+
+        head = rec(val, index, head);
+    }
+    public Node rec(int value, int index, Node head){
+        if (index == 0){
+            Node target = new Node(value);
+//            head.next = target;
+            target.next = head;
+            size+=1;
+            return target;
+        }
+        head.next =  rec(value, index - 1, head.next);
+        return head;
+    }
+
     public int deleteFirst(){
         int val = head.value;
 
