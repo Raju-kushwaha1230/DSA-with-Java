@@ -270,6 +270,37 @@ public class LL {
         }
         return 0;
     }
+    public ListNode detectCycle(ListNode head) {
+        int length = 0;
+        ListNode fast = head;
+        ListNode slow = head;
+
+        while (fast != null && fast.next != null) {
+            fast = fast.next.next;
+            slow = slow.next;
+            if (fast.val == slow.val) {
+                length = lengthCycle(slow);
+                break;
+            }
+        }
+
+        // find the start node
+        ListNode f = head;
+        ListNode s = head;
+
+        while (length>0){
+            s = s.next;
+            length--;
+        }
+
+        // keep moving both forward
+        while (f != s){
+            f = f.next;
+            s = s.next;
+
+        }
+        return s;
+    }
 
 
 }
