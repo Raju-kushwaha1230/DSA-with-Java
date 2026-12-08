@@ -1,5 +1,6 @@
 package org.mighty;
 
+import java.lang.classfile.instruction.NopInstruction;
 import java.util.List;
 
 public class LL {
@@ -167,10 +168,13 @@ public class LL {
 
 
     // create a node first
-    private class Node{
+    private static class Node{
         private int value;
         private Node next;
 
+        public Node() {
+
+        }
         // constructor to access the value when Node called
         public Node(int value) {
             this.value = value;
@@ -249,6 +253,44 @@ public class LL {
             }
         }
         return false;
+    }
+    // add two number of linked list
+    public static LL addTwoNumber(LL l1, LL l2){
+        Node list1 = l1.head;
+        Node list2 = l2.head;
+        LL ans = new LL();
+        Node dummy  = new Node(0);
+        Node tail = dummy;
+        int carry = 0;
+        while (list1 != null || list2 != null ||  carry != 0){
+            int sum = carry;
+            if (list1 !=null){
+                sum = list1.value + sum;
+                list1 = list1.next;
+            }
+            if (list2 != null){
+                sum = list2.value + sum;
+                list2 = list2.next;
+            }
+            tail.next = new Node(sum % 10);
+            tail = tail.next;
+            carry = sum /10;
+        }
+        ans.head = dummy.next;
+        return ans;
+//        while (list1 != null){
+//            if (carry != 0){
+//                int sum = list1.value + carry;
+//                tail.next = sum;
+//
+//            }else {
+//                tail.next  = list1.value;
+//            }
+//
+//        }
+//        while (list2 != null){
+//
+//        }
     }
 //
 //    public int lengthCycle(ListNode head){
