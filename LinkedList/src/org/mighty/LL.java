@@ -254,6 +254,14 @@ public class LL {
         }
         return false;
     }
+    //bubblesort
+
+    public  void bubbleSort(){
+        Node f = head;
+        Node s = head.next;
+
+
+    }
     // add two number of linked list
     public static LL addTwoNumber(LL l1, LL l2){
         Node list1 = l1.head;
